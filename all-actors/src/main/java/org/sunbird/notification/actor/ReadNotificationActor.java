@@ -38,6 +38,7 @@ public class ReadNotificationActor extends BaseActor {
                 break;
             case "readV1Feed":
                 readV1Feed(request);
+                break;
             default:
                 onReceiveUnsupportedMessage("ReadNotificationActor");
         }
@@ -56,7 +57,7 @@ public class ReadNotificationActor extends BaseActor {
         RequestHandler requestHandler = new RequestHandler();
         String requestedBy = requestHandler.getRequestedBy(request);
         readFeed(request,requestedBy);
-        logger.info(request.getContext(),"ReadNotificationActor: readV1Feed Started");
+        logger.info(request.getContext(),"ReadNotificationActor: readV2Feed Ended");
 
     }
 
