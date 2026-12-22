@@ -79,6 +79,8 @@ public class ReadNotificationActorTest extends BaseActorTest{
         Response res = probe.expectMsgClass(Duration.ofSeconds(80), Response.class);
         System.out.println(res.getResult());
         Assert.assertTrue(null != res && res.getResponseCode().getCode()==200);
+        // readV1Feed used to fall through to "unsupported operation" and send a second message
+        probe.expectNoMessage(Duration.ofSeconds(1));
     }
 
     @Test
